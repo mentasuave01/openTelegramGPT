@@ -1,11 +1,13 @@
 {
   "name": "opentelegramgpt",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "A local ChatGPT Desktop plugin for reading personal Telegram cloud chats and replying as the signed-in user.",
+  "description": "A ChatGPT plugin for personal Telegram cloud chats with desktop and hosted workspace connections.",
   "type": "module",
   "scripts": {
     "setup": "bun src/setup.ts",
+    "hosted:start": "bun src/hosted/main.ts",
+    "hosted:enroll": "bun src/hosted/enroll.ts",
     "start": "bun src/server.ts",
     "build": "bun build src/server.ts --target=bun --outfile=plugins/open-telegram-gpt/dist/server.js",
     "typecheck": "tsc --noEmit",

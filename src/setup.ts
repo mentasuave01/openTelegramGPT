@@ -60,7 +60,7 @@ export async function configureAccount(directory: string, ask: Ask, login = sign
   return true;
 }
 
-async function setup(): Promise<void> {
+export async function setup(directory = configDirectory()): Promise<void> {
   if (!process.stdin.isTTY || !process.stderr.isTTY) throw new Error("Run bun run setup in an interactive terminal.");
   let muted = false;
   const output = new Writable({
@@ -85,7 +85,7 @@ async function setup(): Promise<void> {
   };
   try {
     console.log("Connect your personal Telegram account. Get your API ID and hash under API development tools at https://my.telegram.org.");
-    if (await configureAccount(configDirectory(), ask)) {
+    if (await configureAccount(directory, ask)) {
       console.log("Telegram account connected. Restart the plugin to use this session.");
     }
   } finally {

@@ -1,8 +1,14 @@
 # Unofficial Telegram Assistant
 
-**openTelegramGPT** connects your personal Telegram account to ChatGPT Desktop. Find a conversation by name, read its existing history, draft a response in ChatGPT, and send it as yourself. The plugin uses the Telegram user API (MTProto) and runs locally with Bun.
+**openTelegramGPT** lets you find personal Telegram chats, read their existing history, draft a response in ChatGPT, and send it as yourself. It uses the Telegram user API (MTProto). Bun runs on the workspace host or on your computer for the desktop edition.
 
-## Connect your account
+## Install inside a ChatGPT workspace
+
+Once your administrator has hosted and shared the plugin and your Telegram account is enrolled, open **Plugins** in ChatGPT. Install **Unofficial Telegram Assistant** from the workspace directory or invitation link, then choose **Connect** and sign in with your own workspace identity. Select the plugin with `@` in a new chat. Hosted users can use ChatGPT on the web without installing Bun or the Codex CLI.
+
+Each user has a separate Telegram session. The current release responds to requests in ChatGPT. Administrators can find the hosting, enrollment and sharing steps in the [workspace setup guide](docs/workspace.md).
+
+## Connect on ChatGPT Desktop
 
 1. Install Bun and the Codex CLI. The ChatGPT desktop app needs `bun` on its PATH. [Bun installation](https://bun.com/docs/installation) · [Codex CLI](https://developers.openai.com/codex/cli/)
 2. Sign in at **my.telegram.org** and open **API development tools** to obtain your own API ID and API hash. [Telegram application setup](https://core.telegram.org/api/obtaining_api_id)
@@ -31,13 +37,13 @@
 
 ## What gets shared
 
-The plugin fetches the requested page when you use a tool. ChatGPT receives the returned chat metadata, text, captions, or media types. Message history stays in Telegram between calls. Opening history updates Telegram’s read receipt through the newest message shown, which can also mark earlier messages as read.
+The plugin fetches the requested page when you use a tool. ChatGPT receives the returned chat metadata, text, captions, or media types. Tool results can remain in the ChatGPT conversation. The service stores the Telegram session and fetches history from Telegram on each read. Opening history updates Telegram’s read receipt through the newest message shown, which can also mark earlier messages as read.
 
 Use message content with ChatGPT only where you have permission for that specific use. Telegram’s terms restrict use of platform data for AI deployment and describe possible exceptions based on explicit, ongoing consent from each relevant user for particular content in a particular context. Signing in establishes your account identity. [Telegram content licensing terms](https://telegram.org/tos/content-licensing#large-language-models-and-ai)
 
 The plugin supports cloud DMs, groups, channels, and Saved Messages. Existing Secret Chats are device-specific. The plugin returns metadata for protected or expiring content, and keeps Telegram service login codes out of tool results. For channels and bot chats where a sponsored message needs to be displayed, open the history in Telegram. [Secret Chats](https://telegram.org/faq#q-how-are-secret-chats-different) · [Sponsored messages](https://core.telegram.org/api/sponsored-messages)
 
-## Session storage
+## Desktop session storage
 
 The local file `~/.config/openTelegramGPT/account.json` contains a reusable Telegram session and the API credentials. Someone with that file can act as the signed-in account. Setup uses owner-only permissions on Unix. Set `OPENTELEGRAMGPT_HOME` in both setup and the plugin process to choose another private directory. To revoke access, open **Settings → Devices** in Telegram and terminate the plugin session.
 
