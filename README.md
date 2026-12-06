@@ -1,4 +1,4 @@
-# Unofficial Telegram Assistant
+# ChatGPT Telegram Assistant
 
 **openTelegramGPT** is an open-source plugin for your personal Telegram account. Ask ChatGPT to find a conversation, read its history, draft an answer, or reply as you. The desktop installer runs the Telegram client on your own computer. The project's code is available under the [MIT license](LICENSE).
 
