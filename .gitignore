@@ -1,4 +1,5 @@
 node_modules/
+/release/
 plugins/open-telegram-gpt/dist/
 *.sqlite*
 .env*

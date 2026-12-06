@@ -1,6 +1,7 @@
 {
   "name": "opentelegramgpt",
-  "version": "0.3.0",
+  "version": "0.4.0",
+  "license": "MIT",
   "private": true,
   "description": "A ChatGPT plugin for personal Telegram cloud chats with desktop and hosted workspace connections.",
   "type": "module",
@@ -10,6 +11,7 @@
     "hosted:enroll": "bun src/hosted/enroll.ts",
     "start": "bun src/server.ts",
     "build": "bun build src/server.ts --target=bun --outfile=plugins/open-telegram-gpt/dist/server.js",
+    "package:desktop": "python3 scripts/package-desktop.py",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

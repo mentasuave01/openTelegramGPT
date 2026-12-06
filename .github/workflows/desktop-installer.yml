@@ -1,0 +1,23 @@
+name: Desktop installer
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create the release archive
+        run: python scripts/package-desktop.py
+      - name: Install from the ZIP and connect to the installed plugin
+        run: python scripts/check-desktop-installer.py

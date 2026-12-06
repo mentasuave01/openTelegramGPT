@@ -1,6 +1,15 @@
 # Unofficial Telegram Assistant
 
-**openTelegramGPT** lets you find personal Telegram chats, read their existing history, draft a response in ChatGPT, and send it as yourself. It uses the Telegram user API (MTProto). Bun runs on the workspace host or on your computer for the desktop edition.
+**openTelegramGPT** is an open-source plugin for your personal Telegram account. Ask ChatGPT to find a conversation, read its history, draft an answer, or reply as you. The desktop installer runs the Telegram client on your own computer. The project's code is available under the [MIT license](LICENSE).
+
+## Download and connect
+
+1. **[Download the desktop installer ZIP](https://github.com/mentasuave01/openTelegramGPT/releases/latest/download/openTelegramGPT-installer.zip)** and extract the entire folder. The same download supports macOS and Windows on Intel/AMD x64 and ARM64, plus glibc Linux for Codex CLI users. The release includes readable installation scripts and the project's source. [Release and checksum](https://github.com/mentasuave01/openTelegramGPT/releases/latest)
+2. On **macOS**, open `Install.command`. On **Windows**, open `Install.cmd`. On **Linux**, run `sh install.sh` in the extracted folder. The launcher downloads a checksum-verified Bun runtime, installs the pinned dependencies for your user, and registers the plugin with your personal marketplace. You can run it again to finish setup or install a new release.
+3. Choose **Yes** to connect Telegram. Get your **API ID and API hash** from **API development tools** at **my.telegram.org**. Enter them in the local installer, then enter your phone number, login code, and two-step password if Telegram requests it. [Telegram application setup](https://core.telegram.org/api/obtaining_api_id)
+4. Restart **ChatGPT Desktop**, open **Plugins** in Work mode or Codex, and select the marketplace named by the installer. Click **Install** on **Unofficial Telegram Assistant**. In a new local chat, select it with `@` and try “Find my Saved Messages.” Availability depends on the desktop client and workspace settings. [Personal marketplace instructions](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+
+On Linux with Codex CLI, use `codex plugin list` to see the registered marketplace and install `open-telegram-gpt` from it. This GitHub release is independently distributed. The browser version of ChatGPT can use the separately hosted workspace connection described below.
 
 ## Install inside a ChatGPT workspace
 
@@ -8,7 +17,7 @@ Once your administrator has hosted and shared the plugin and your Telegram accou
 
 Each user has a separate Telegram session. The current release responds to requests in ChatGPT. Administrators can find the hosting, enrollment and sharing steps in the [workspace setup guide](docs/workspace.md).
 
-## Connect on ChatGPT Desktop
+## Build the desktop plugin from source
 
 1. Install Bun and the Codex CLI. The ChatGPT desktop app needs `bun` on its PATH. [Bun installation](https://bun.com/docs/installation) · [Codex CLI](https://developers.openai.com/codex/cli/)
 2. Sign in at **my.telegram.org** and open **API development tools** to obtain your own API ID and API hash. [Telegram application setup](https://core.telegram.org/api/obtaining_api_id)
@@ -55,4 +64,4 @@ bun run test
 bun run build
 ```
 
-Tests exercise the MCP tools over stdio and the Telegram adapter with simulated account data. The build produces the plugin entry point at `plugins/open-telegram-gpt/dist/server.js`. Run the build before adding a freshly cloned local marketplace.
+Tests exercise the MCP tools over stdio and HTTP and the Telegram adapter with simulated account data. The build produces the source-checkout entry point at `plugins/open-telegram-gpt/dist/server.js`. Maintainers can reproduce the downloadable installer ZIP and its checksum with `bun run package:desktop` (requires Python 3). The release contains first-party code. Bun and independently downloaded dependencies are governed by their own licenses.
