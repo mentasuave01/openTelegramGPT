@@ -1,12 +1,12 @@
-# openTelegramGPT
+# Unofficial Telegram Assistant
 
-Read Telegram messages, send text, and reply to a specific message from a local chat in ChatGPT Desktop. The plugin connects through the Model Context Protocol (MCP) and acts as your Telegram bot. You choose the chats it can access.
+**openTelegramGPT** connects your personal Telegram account to ChatGPT Desktop. Find a conversation by name, read its existing history, draft a response in ChatGPT, and send it as yourself. The plugin uses the Telegram user API (MTProto) and runs locally with Bun.
 
-## Connect your bot
+## Connect your account
 
-1. Install Bun and the Codex CLI. ChatGPT Desktop needs to be able to launch `bun` from its PATH. [Bun installation](https://bun.com/docs/installation) · [Codex CLI](https://developers.openai.com/codex/cli/)
-2. Create a dedicated bot using `/newbot` in Telegram’s BotFather. Open the new bot’s private chat and press **Start**. For a group, add the bot and send `/start@YourBotUsername` there. [BotFather](https://t.me/BotFather)
-3. From a checkout of this repository, run the following commands.
+1. Install Bun and the Codex CLI. The ChatGPT desktop app needs `bun` on its PATH. [Bun installation](https://bun.com/docs/installation) · [Codex CLI](https://developers.openai.com/codex/cli/)
+2. Sign in at **my.telegram.org** and open **API development tools** to obtain your own API ID and API hash. [Telegram application setup](https://core.telegram.org/api/obtaining_api_id)
+3. Run these commands from the repository checkout.
 
    ```sh
    bun install --frozen-lockfile
@@ -15,40 +15,31 @@ Read Telegram messages, send text, and reply to a specific message from a local 
    codex plugin marketplace add .
    ```
 
-4. During setup, enter the BotFather token at the hidden terminal prompt. Choose the numeric chat IDs you recognize and confirm. Enter the token on your computer only.
-5. Restart ChatGPT Desktop. In Work mode or Codex, open **Plugins**, choose the **openTelegramGPT** marketplace, and install **openTelegramGPT**. Start a local chat and select the plugin with `@`. [OpenAI local plugin installation](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+4. In the local setup terminal, enter the API ID, API hash, your phone number, the login code Telegram sends, and your two-step verification password if enabled. Keep the credentials in that terminal. Setup saves the resulting login session on this computer.
+5. Restart ChatGPT Desktop, open **Plugins** in Work mode or Codex, and select the **Unofficial Telegram Assistant** marketplace. Install the plugin of the same name. Start a local chat and select the plugin with `@`. [Desktop plugin installation](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+
+**Upgrading from the bot version?** Update your checkout, install dependencies, rebuild, and run setup to create a personal session. Refresh the local marketplace and reinstall the updated plugin if the desktop app still lists only three tools. The personal session uses a separate account file. Previous bot settings and databases stay on disk.
 
 ## Try it
 
-Send “Can you join at 3?” to the bot in Telegram. With one chat configured, you can then ask ChatGPT the following.
+- “Find my chat with Alex, including archived chats.”
+- “Read the last five messages in that conversation and draft an answer about Friday.”
+- “Reply to Alex’s question about lunch with ‘Yes, noon works for me.’”
+- “Send ‘Testing my connection’ to my Saved Messages.”
 
-- “Read my latest five Telegram messages.”
-- “Reply to ‘Can you join at 3?’ with ‘Yes, see you then.’”
-- “Send a new Telegram message saying ‘I’m on my way.’”
+`list_chats` returns matching chat names, IDs, and unread counts. `read_messages` retrieves one chat newest first, including messages from before setup. Both support pagination. `send_message` and `reply_to_message` require a destination. A reply also requires the original message ID. Telegram enforces the account’s posting permissions and sender identity in each chat.
 
-With multiple chats configured, include the chat ID in the request. A successful send or reply returns Telegram’s message ID. If Telegram cannot find a reply target, the tool reports an error.
+## What gets shared
 
-## What appears in history
+The plugin fetches the requested page when you use a tool. ChatGPT receives the returned chat metadata, text, captions, or media types. Message history stays in Telegram between calls. Opening history updates Telegram’s read receipt through the newest message shown, which can also mark earlier messages as read.
 
-Each read fetches pending bot updates, saves messages from the selected chats in SQLite, and returns the newest messages first. It also includes messages the plugin sent. Reads return text, captions, or a media type. A read while Telegram is unavailable returns cached history with a warning.
+Use message content with ChatGPT only where you have permission for that specific use. Telegram’s terms restrict use of platform data for AI deployment and describe possible exceptions based on explicit, ongoing consent from each relevant user for particular content in a particular context. Signing in establishes your account identity. [Telegram content licensing terms](https://telegram.org/tos/content-licensing#large-language-models-and-ai)
 
-The first read starts with Telegram’s pending updates. Telegram holds uncollected updates for up to 24 hours, so long gaps between reads can leave gaps in local history. Group privacy mode limits which messages Telegram delivers to a bot. Use a dedicated bot because polling shares a single update queue and conflicts with an active webhook. [Telegram Bot API](https://core.telegram.org/bots/api#getting-updates) · [Telegram bot privacy](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get)
+The plugin supports cloud DMs, groups, channels, and Saved Messages. Existing Secret Chats are device-specific. The plugin returns metadata for protected or expiring content, and keeps Telegram service login codes out of tool results. For channels and bot chats where a sponsored message needs to be displayed, open the history in Telegram. [Secret Chats](https://telegram.org/faq#q-how-are-secret-chats-different) · [Sponsored messages](https://core.telegram.org/api/sponsored-messages)
 
-## Tools
+## Session storage
 
-| Tool | Arguments | Result |
-| --- | --- | --- |
-| `read_messages` | `chat_id`, optional `limit` (1–100, default 20), optional `before_message_id` | Messages, an exclusive cursor for the next older page, and a pending-updates indicator |
-| `send_message` | `chat_id`, `text` | Confirmed outgoing message |
-| `reply_to_message` | `chat_id`, `message_id`, `text` | Confirmed reply linked to the original message in that chat |
-
-`chat_id` is a decimal string and can be omitted when exactly one chat is configured. If `more_pending` is true, repeat the read to collect the next batch of updates. A null value means the update check failed. Pass `next_before_message_id` as `before_message_id` to page through older saved messages.
-
-## Local configuration
-
-`bun run setup` saves the token and selected chat IDs in `~/.config/openTelegramGPT/config.json`. The same directory holds a separate SQLite database for each bot. Message text and the token are stored locally in plaintext under your OS account permissions. Messages returned by a tool are shared with the active ChatGPT conversation.
-
-To change chats or rotate the token, rerun setup and restart the plugin. For a headless configuration, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_IDS` (comma-separated) in the MCP process environment. Set `OPENTELEGRAMGPT_HOME` to choose another private directory.
+The local file `~/.config/openTelegramGPT/account.json` contains a reusable Telegram session and the API credentials. Someone with that file can act as the signed-in account. Setup uses owner-only permissions on Unix. Set `OPENTELEGRAMGPT_HOME` in both setup and the plugin process to choose another private directory. To revoke access, open **Settings → Devices** in Telegram and terminate the plugin session.
 
 ## Development
 
@@ -58,4 +49,4 @@ bun run test
 bun run build
 ```
 
-The tests use temporary databases and a simulated Telegram API. The build produces the self-contained MCP entry point in `plugins/open-telegram-gpt/dist/server.js`. Run the build before installing the local marketplace from a fresh checkout.
+Tests exercise the MCP tools over stdio and the Telegram adapter with simulated account data. The build produces the plugin entry point at `plugins/open-telegram-gpt/dist/server.js`. Run the build before adding a freshly cloned local marketplace.

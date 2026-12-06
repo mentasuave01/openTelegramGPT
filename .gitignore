@@ -2,4 +2,6 @@ node_modules/
 plugins/open-telegram-gpt/dist/
 *.sqlite*
 .env*
+account.json
+account-*.tmp
 .DS_Store

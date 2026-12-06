@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "open-telegram-gpt",
-  "version": "0.1.0",
-  "description": "Read messages and send or reply as a Telegram bot in configured chats.",
+  "version": "0.2.0",
+  "description": "Use the Telegram API to find your personal cloud chats, read their history, and send or reply from your account.",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "openTelegramGPT",
-        "shortDescription": "Read and reply in your Telegram bot’s chats",
+        "displayName": "Unofficial Telegram Assistant",
+        "shortDescription": "Read and reply from your own account",
         "category": "Productivity"
       }
     }

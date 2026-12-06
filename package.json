@@ -1,8 +1,8 @@
 {
   "name": "opentelegramgpt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A local ChatGPT Desktop plugin for reading, sending, and replying to Telegram messages.",
+  "description": "A local ChatGPT Desktop plugin for reading personal Telegram cloud chats and replying as the signed-in user.",
   "type": "module",
   "scripts": {
     "setup": "bun src/setup.ts",
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
+    "telegram": "2.26.22",
     "zod": "4"
   },
   "devDependencies": {
