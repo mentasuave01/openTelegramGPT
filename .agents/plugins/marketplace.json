@@ -1,7 +1,7 @@
 {
   "name": "opentelegramgpt-local",
   "interface": {
-    "displayName": "Unofficial Telegram Assistant"
+    "displayName": "openTelegramGPT"
   },
   "plugins": [
     {

@@ -1,4 +1,4 @@
-# ChatGPT Telegram Assistant
+# openTelegramGPT
 
 **openTelegramGPT** is an open-source plugin for your personal Telegram account. Ask ChatGPT to find a conversation, read its history, draft an answer, or reply as you. The desktop installer runs the Telegram client on your own computer. The project's code is available under the [MIT license](LICENSE).
 
@@ -7,13 +7,13 @@
 1. **[Download the desktop installer ZIP](https://github.com/mentasuave01/openTelegramGPT/releases/latest/download/openTelegramGPT-installer.zip)** and extract the entire folder. The same download supports macOS and Windows on Intel/AMD x64 and ARM64, plus glibc Linux for Codex CLI users. The release includes readable installation scripts and the project's source. [Release and checksum](https://github.com/mentasuave01/openTelegramGPT/releases/latest)
 2. On **macOS**, open `Install.command`. On **Windows**, open `Install.cmd`. On **Linux**, run `sh install.sh` in the extracted folder. The launcher downloads a checksum-verified Bun runtime, installs the pinned dependencies for your user, and registers the plugin with your personal marketplace. You can run it again to finish setup or install a new release.
 3. Choose **Yes** to connect Telegram. Get your **API ID and API hash** from **API development tools** at **my.telegram.org**. Enter them in the local installer, then enter your phone number, login code, and two-step password if Telegram requests it. [Telegram application setup](https://core.telegram.org/api/obtaining_api_id)
-4. Restart **ChatGPT Desktop**, open **Plugins** in Work mode or Codex, and select the marketplace named by the installer. Click **Install** on **Unofficial Telegram Assistant**. In a new local chat, select it with `@` and try “Find my Saved Messages.” Availability depends on the desktop client and workspace settings. [Personal marketplace instructions](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+4. Restart **ChatGPT Desktop**, open **Plugins** in Work mode or Codex, and select the marketplace named by the installer. Click **Install** on **openTelegramGPT**. In a new local chat, select it with `@` and try “Find my Saved Messages.” Availability depends on the desktop client and workspace settings. [Personal marketplace instructions](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
 
 On Linux with Codex CLI, use `codex plugin list` to see the registered marketplace and install `open-telegram-gpt` from it. This GitHub release is independently distributed. The browser version of ChatGPT can use the separately hosted workspace connection described below.
 
 ## Install inside a ChatGPT workspace
 
-Once your administrator has hosted and shared the plugin and your Telegram account is enrolled, open **Plugins** in ChatGPT. Install **Unofficial Telegram Assistant** from the workspace directory or invitation link, then choose **Connect** and sign in with your own workspace identity. Select the plugin with `@` in a new chat. Hosted users can use ChatGPT on the web without installing Bun or the Codex CLI.
+Once your administrator has hosted and shared the plugin and your Telegram account is enrolled, open **Plugins** in ChatGPT. Install **openTelegramGPT** from the workspace directory or invitation link, then choose **Connect** and sign in with your own workspace identity. Select the plugin with `@` in a new chat. Hosted users can use ChatGPT on the web without installing Bun or the Codex CLI.
 
 Each user has a separate Telegram session. The current release responds to requests in ChatGPT. Administrators can find the hosting, enrollment and sharing steps in the [workspace setup guide](docs/workspace.md).
 
@@ -31,7 +31,7 @@ Each user has a separate Telegram session. The current release responds to reque
    ```
 
 4. In the local setup terminal, enter the API ID, API hash, your phone number, the login code Telegram sends, and your two-step verification password if enabled. Keep the credentials in that terminal. Setup saves the resulting login session on this computer.
-5. Restart ChatGPT Desktop, open **Plugins** in Work mode or Codex, and select the **Unofficial Telegram Assistant** marketplace. Install the plugin of the same name. Start a local chat and select the plugin with `@`. [Desktop plugin installation](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+5. Restart ChatGPT Desktop, open **Plugins** in Work mode or Codex, and select the **openTelegramGPT** marketplace. Install the plugin of the same name. Start a local chat and select the plugin with `@`. [Desktop plugin installation](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
 
 **Upgrading from the bot version?** Update your checkout, install dependencies, rebuild, and run setup to create a personal session. Refresh the local marketplace and reinstall the updated plugin if the desktop app still lists only three tools. The personal session uses a separate account file. Previous bot settings and databases stay on disk.
 

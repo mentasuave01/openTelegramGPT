@@ -44,7 +44,7 @@ Each profile is bound to the exact issuer and subject. The service keeps each Te
 
 ## 3. Register and share in ChatGPT
 
-1. Open **Plugins → Add → Add custom MCP server** in the target ChatGPT workspace. Enter **Unofficial Telegram Assistant** and the public URL ending in `/mcp`.
+1. Open **Plugins → Add → Add custom MCP server** in the target ChatGPT workspace. Enter **openTelegramGPT** and the public URL ending in `/mcp`.
 2. Select OAuth and enter the **ChatGPT client** settings from your provider. Use the callback shown by ChatGPT when finishing the provider registration. Create the plugin and connect your enrolled test identity.
 3. Verify all four tools appear. Ask it to find a chat and read one message. To check delivery yourself, ask it to send a short message to **Saved Messages** and confirm receipt in Telegram.
 4. In the plugin’s **Share** menu, invite specific members or choose workspace-directory visibility. Each enrolled member installs the plugin and connects their own identity. Workspace administrators control who can share the plugin and which actions are available. [Connect a custom MCP server](https://developers.openai.com/plugins/deploy/connect-chatgpt) · [Workspace sharing](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)

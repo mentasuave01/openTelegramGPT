@@ -30,6 +30,8 @@ def test_installed_server():
     matches = [entry for entry in catalog["plugins"] if entry["name"] == "open-telegram-gpt"]
     assert len(matches) == 1, "Expected one marketplace entry after two installs"
     plugin = Path.home() / matches[0]["source"]["path"]
+    manifest = json.loads((plugin / "plugin.json").read_text())
+    assert manifest["extensions"]["com.openai"]["interface"]["displayName"] == "openTelegramGPT"
     config = json.loads((plugin / "mcp.json").read_text())["mcpServers"]["telegram"]
     expand = lambda value: value.replace("${PLUGIN_ROOT}", str(plugin))
     command = [expand(config["command"]), *(expand(arg) for arg in config["args"])]
@@ -64,7 +66,9 @@ def test_installed_server():
                 send({"id": 1, "method": "initialize", "params": {
                     "protocolVersion": "2025-11-25", "capabilities": {},
                     "clientInfo": {"name": "installer-check", "version": "1"}}})
-                response(1)
+                info = response(1)["serverInfo"]
+                assert info["name"] == info["title"] == "openTelegramGPT"
+                assert info["version"] == manifest["version"]
                 send({"method": "notifications/initialized"})
                 send({"id": 2, "method": "tools/list", "params": {}})
                 names = sorted(t["name"] for t in response(2)["tools"])

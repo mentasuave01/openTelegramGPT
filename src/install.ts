@@ -2,10 +2,9 @@ import { Database } from "bun:sqlite";
 import { randomUUID } from "node:crypto";
 import { existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import manifest from "../plugins/open-telegram-gpt/plugin.json";
+import { pluginId as name, pluginVersion } from "./plugin-info.ts";
 
-export const desktopVersion = manifest.version;
-const name = manifest.name;
+export const desktopVersion = pluginVersion;
 const relativeBase = ".local/share/openTelegramGPT/desktop";
 const managedPath = /^\.\/\.local\/share\/openTelegramGPT\/desktop\/(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\/plugin$/;
 const marker = ".openTelegramGPT-installer";

@@ -4,11 +4,12 @@ import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { accountFile, configDirectory } from "./config.ts";
 import { desktopVersion, installDesktop } from "./install.ts";
+import { pluginName } from "./plugin-info.ts";
 import { setup } from "./setup.ts";
 
 async function install(): Promise<void> {
   const { marketplace } = installDesktop(homedir(), process.execPath, resolve(import.meta.dir, ".."));
-  console.log(`Registered Unofficial Telegram Assistant in your “${marketplace}” marketplace.`);
+  console.log(`Registered ${pluginName} in your “${marketplace}” marketplace.`);
   if (!existsSync(accountFile(configDirectory()))) {
     let connect = false;
     if (process.stdin.isTTY && process.stderr.isTTY) {
@@ -23,7 +24,7 @@ async function install(): Promise<void> {
     if (connect) await setup();
     else console.log("Run the Install launcher again when you are ready to connect your Telegram account.");
   }
-  console.log(`Restart ChatGPT Desktop. In Work mode or Codex, open Plugins → ${marketplace}, select Unofficial Telegram Assistant, and click Install. Select it with @ in a local chat.`);
+  console.log(`Restart ChatGPT Desktop. In Work mode or Codex, open Plugins → ${marketplace}, select ${pluginName}, and click Install. Select it with @ in a local chat.`);
 }
 
 if (import.meta.main) {
@@ -36,7 +37,7 @@ if (import.meta.main) {
       console.log("Run the Install launcher to register the plugin. Use --setup to connect another account or --version to print the release version.");
     } else throw new Error("Unknown installer option. Use --help.");
   } catch (error) {
-    console.error(error instanceof Error ? error.message : "Could not install Unofficial Telegram Assistant.");
+    console.error(error instanceof Error ? error.message : `Could not install ${pluginName}.`);
     process.exitCode = 1;
   }
 }

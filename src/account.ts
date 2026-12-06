@@ -2,6 +2,7 @@ import { Api, TelegramClient, utils } from "telegram";
 import { Logger, LogLevel } from "telegram/extensions/Logger";
 import { StringSession } from "telegram/sessions";
 import type { Dialog } from "telegram/tl/custom/dialog";
+import { pluginName } from "./plugin-info.ts";
 
 export class AccountError extends Error {}
 
@@ -202,7 +203,7 @@ export class PersonalAccount {
 export function createAccount(config: { apiId: number; apiHash: string; session: string }): PersonalAccount {
   const client = new TelegramClient(new StringSession(config.session), config.apiId, config.apiHash, {
     baseLogger: new Logger(LogLevel.NONE), requestRetries: 1, connectionRetries: 2, floodSleepThreshold: 0,
-    deviceModel: "openTelegramGPT Desktop",
+    deviceModel: pluginName,
   });
   return new PersonalAccount(client);
 }

@@ -5,6 +5,7 @@ import { TelegramClient } from "telegram";
 import { Logger, LogLevel } from "telegram/extensions/Logger.js";
 import { StringSession } from "telegram/sessions/index.js";
 import { accountFile, configDirectory, saveConfig, validateApiKeys } from "./config.ts";
+import { pluginName } from "./plugin-info.ts";
 
 type Ask = (label: string, hidden?: boolean) => Promise<string>;
 
@@ -13,7 +14,7 @@ async function signIn(apiId: number, apiHash: string, ask: Ask): Promise<string>
   if (!/^\+[1-9]\d{5,14}$/.test(phoneNumber)) throw new Error("Enter a phone number like +15551234567.");
   const session = new StringSession("");
   const client = new TelegramClient(session, apiId, apiHash, {
-    connectionRetries: 2, deviceModel: "openTelegramGPT", baseLogger: new Logger(LogLevel.NONE),
+    connectionRetries: 2, deviceModel: pluginName, baseLogger: new Logger(LogLevel.NONE),
   });
   try {
     await client.start({
